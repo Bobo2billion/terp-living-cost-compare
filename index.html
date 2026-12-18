@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terp Living — Compare your next move</title>
+<style>
+:root{--red:#c8102e;--dark:#7a0c1d;--ink:#2b140f;--cream:#fff7ec;--card:#fffdf8;--muted:#6b554d;--gold:#f4a259}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(160deg,#f7c873,#e2703a 45%,#a31621)}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+header{background:var(--cream);border-radius:999px;padding:16px 28px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#ff8c42,#e01e37);color:#fff;font-weight:800;font-size:26px;display:grid;place-items:center}
+header b{color:var(--red);font-size:28px}header span{color:var(--muted)}header .yr{margin-left:auto;border:1px solid #e8cdbb;color:var(--red);border-radius:999px;padding:6px 14px;font-weight:700}
+.eyebrow{letter-spacing:.18em;font-weight:700;font-size:13px;margin:44px 0 8px;color:#5b1a10}
+h1{font-size:clamp(38px,6vw,64px);margin:0;color:#5b0d16;letter-spacing:-.02em}
+.sub{font-size:19px;max-width:720px;color:#4a2015}
+.bar{background:var(--cream);border-radius:22px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:26px 0}
+.seg{display:flex;background:#f3e2d2;border-radius:999px;padding:4px}.seg button{border:0;background:transparent;padding:10px 22px;border-radius:999px;font-weight:700;cursor:pointer;font-size:15px}.seg button.on{background:var(--red);color:#fff}
+.bar p{margin:0 0 0 auto;color:var(--muted)}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.total{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.total small{letter-spacing:.15em;font-weight:800;color:var(--muted)}.total .amt{font-size:40px;font-weight:800;margin:6px 0}.total.win{background:#5b0d16;color:#fff}.total.win small{color:#f4c7a1}
+.note{color:#fff7ec;background:rgba(91,13,22,.35);border-radius:16px;padding:14px 18px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:20px}
+section.card{background:var(--card);border-radius:24px;padding:26px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+section.card h2{margin:0 0 4px;font-size:30px}section.card h3{letter-spacing:.14em;font-size:12px;color:var(--red);margin:24px 0 8px}
+label{display:block;font-weight:650;margin:14px 0 6px}select,input[type=number]{width:100%;padding:11px 12px;border:1px solid #dcc7b8;border-radius:12px;font-size:15px;background:#fff}
+.hint{color:var(--muted);font-size:14px;line-height:1.45}
+.slider{display:flex;align-items:center;gap:12px}.slider input[type=range]{flex:1;accent-color:var(--red)}.slider input[type=number]{width:110px}.unit{color:var(--muted);font-size:13px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin-top:14px}th,td{padding:10px 8px;text-align:right;border-bottom:1px solid #ecdccf}th:first-child,td:first-child{text-align:left}tr.tot td{font-weight:800;border-top:2px solid var(--red)}
+.bars div{margin:10px 0}.track{height:16px;background:#f3e2d2;border-radius:999px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:999px;transition:width .3s}
+button.reset{border:0;background:var(--cream);border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;float:right}
+details{background:var(--cream);border-radius:16px;padding:14px 18px;margin-top:14px;line-height:1.55}summary{font-weight:750;cursor:pointer}
+footer{color:#ffe9d6;text-align:center;margin-top:36px;line-height:1.6}
+@media(max-width:640px){header b{font-size:22px}.bar p{margin:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">T</div><b>terp living</b><span>/ cost compare</span><span class="yr">2026–27</span></header>
+<p class="eyebrow">COLLEGE PARK, MARYLAND · YOUR NEXT MOVE</p>
+<button class="reset" id="reset" type="button">↺ Reset estimates</button>
+<h1>Find your room to save.</h1>
+<p class="sub">Campus convenience or a place of your own? Put both budgets side by side, adjust the details, and see what actually adds up.</p>
+<div class="bar"><div class="seg"><button id="mYear" class="on" type="button">Full year</button><button id="mSem" type="button">Per semester</button></div><p id="modeNote">Two campus semesters vs. your full apartment lease.</p></div>
+<div class="totals">
+<div class="total"><small>ON CAMPUS</small><div class="amt" id="onTotal">—</div><span id="onSub">Fall + spring · summer not included</span></div>
+<div class="total"><small>OFF CAMPUS</small><div class="amt" id="offTotal">—</div><span id="offSub">12 monthly payments + food &amp; dining</span></div>
+<div class="total win"><small id="winLabel">—</small><div class="amt" id="winAmt">—</div><span id="winSub">over your annual budget</span></div>
+</div>
+<p class="note">UMD calendar: 101 days here in fall and 105 in spring, excluding holiday breaks and adjoining weekends. No groceries budgeted while away. Rent, utilities, insurance and apartment parking still cover your full lease.</p>
+<form id="f">
+<div class="grid">
+<section class="card"><h2>⌂ On campus</h2><p class="hint">UMD housing + unlimited dining</p>
+<h3>UMD PRESETS</h3>
+<label for="housing">Room &amp; building style</label><select id="housing"></select><p class="hint" id="housingHint"></p>
+<label for="dining">Unlimited dining plan</label><select id="dining"></select><p class="hint" id="diningHint"></p>
+<h3>GETTING AROUND</h3>
+<label for="parkingOn">Campus parking</label><select id="parkingOn"></select>
+<label id="parkingOnCustomWrap" hidden>Custom annual parking cost<input type="number" id="parkingOnCustom" min="0" step="1" value="0"></label>
+<p class="hint">Utilities are included in this housing budget. Every on-campus scenario uses an unlimited meal plan; no separate grocery budget is added.</p>
+<h3>OPTIONAL EXTRA COSTS</h3>
+<label>Other costs</label><div class="slider"><span>$</span><input type="number" id="otherOn" min="0" max="3000" step="10" value="0"><input type="range" min="0" max="3000" step="10" value="0" data-sync="otherOn"><span class="unit">/ semester</span></div>
+</section>
+<section class="card"><h2>▤ Off campus</h2><p class="hint">Your share of an apartment budget</p>
+<h3>MAKE IT YOURS</h3>
+<label>Rent</label><div class="slider"><span>$</span><input type="number" id="rent" min="0" max="3500" step="10" value="1200"><input type="range" min="0" max="3500" step="10" value="1200" data-sync="rent"><span class="unit">/ month</span></div>
+<label>Lease payments</label><div class="slider"><input type="number" id="lease" min="8" max="12" step="1" value="12"><input type="range" min="8" max="12" step="1" value="12" data-sync="lease"><span class="unit">months</span></div>
+<label>Utilities + internet</label><div class="slider"><span>$</span><input type="number" id="utilities" min="0" max="400" step="5" value="80"><input type="range" min="0" max="400" step="5" value="80" data-sync="utilities"><span class="unit">/ month</span></div>
+<p class="hint">Time here follows UMD's calendar. Fall: Aug 31–Dec 21, 2026. Spring: Jan 27–May 20, 2027. Assume you leave during breaks and return for classes; rent continues while you're away.</p>
+<h3>FOOD &amp; DINING</h3>
+<label for="meal">Campus meal plan</label><select id="meal"></select><p class="hint" id="mealHint"></p>
+<label for="purchases">Meal plan purchases</label><select id="purchases"><option value="each">One plan each semester · 2 per year</option><option value="shared">One block shared across fall &amp; spring</option></select>
+<p class="hint">A shared block is charged in fall; unused meals roll into spring. Unlimited plans require a separate purchase each semester.</p>
+<label>Groceries</label><div class="slider"><span>$</span><input type="number" id="groceries" min="0" max="5000" step="10" value="1000"><input type="range" min="0" max="5000" step="10" value="1000" data-sync="groceries"><span class="unit">/ semester</span></div>
+<p class="hint">Total groceries budget for one semester while you're here. Excludes all time away; annual groceries = this amount × 2.</p>
+<h3>PARKING &amp; OTHER COSTS</h3>
+<label>Apartment parking</label><div class="slider"><span>$</span><input type="number" id="aptParking" min="0" max="400" step="5" value="0"><input type="range" min="0" max="400" step="5" value="0" data-sync="aptParking"><span class="unit">/ month</span></div>
+<label for="permitOff">Additional UMD parking permit</label><select id="permitOff"></select>
+<label id="permitOffCustomWrap" hidden>Custom annual parking cost<input type="number" id="permitOffCustom" min="0" step="1" value="0"></label>
+<label>Renters insurance</label><div class="slider"><span>$</span><input type="number" id="insurance" min="0" max="100" step="1" value="10"><input type="range" min="0" max="100" step="1" value="10" data-sync="insurance"><span class="unit">/ month</span></div>
+<label>Furniture, moving &amp; fees</label><div class="slider"><span>$</span><input type="number" id="furniture" min="0" max="5000" step="10" value="0"><input type="range" min="0" max="5000" step="10" value="0" data-sync="furniture"><span class="unit">one-time</span></div>
+<p class="hint">Apartment parking is separate from a UMD permit. Enter your own share of rent and bills, not the whole apartment's.</p>
+</section>
+</div>
+</form>
+<section class="card" style="margin-top:20px"><h2>Where the money goes</h2><p class="hint" id="tableNote">Annual budget</p>
+<div class="bars">
+<div>On campus <b id="barOnAmt"></b><div class="track"><div class="fill" id="barOn"></div></div></div>
+<div>Off campus <b id="barOffAmt"></b><div class="track"><div class="fill" id="barOff"></div></div></div>
+</div>
+<table><thead><tr><th>Cost category</th><th>On campus</th><th>Off campus</th><th>Off − On</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="hint" id="annualNote"></p>
+<details><summary>How this comparison works</summary><p>On-campus housing and dining are charged per semester (fall + spring; summer not included). Off-campus rent, utilities, insurance and apartment parking run for the full lease, while groceries and meal plans only cover time here during the academic year — no break or summer groceries. Semester view is half of the annual budget.</p></details>
+<details><summary>Calendar &amp; time away</summary><p>Fall: Aug 31–Dec 21, 2026 (101 days here). Spring: Jan 27–May 20, 2027 (105 days here), excluding holiday breaks and adjoining weekends. Recurring bills still cover your full lease while you're away; actual invoices follow your lease.</p></details>
+<details><summary>Plan details, rates &amp; sources</summary><p>Housing, dining and parking presets use the 2026–27 UMD rates built into this tool. Check current rates and permit eligibility with UMD Resident Life, Dining Services and the Department of Transportation Services before deciding.</p></details>
+</section>
+<footer>TERP LIVING · A little clarity before a big decision.<br>Your estimates stay in this browser.</footer>
+</div>
+<script>
+const HOUSING=[["Single with bath · Traditional with AC",13345],["Single with bath · New traditional",13808],["Single with bath · Semi-suite",12282],["Single with bath · Suite",13963],["Single with bath · Apartment",14683],["Single · Traditional without AC",10743],["Single · Traditional with AC",11820],["Single · New traditional",12282],["Single · Suite",12437],["Single · Apartment",13157],["Converted single · Traditional without AC",10910],["Double with bath · Traditional without AC",10743],["Double with bath · Traditional with AC",11820],["Double with bath · New traditional",12282],["Double with bath · Semi-suite",11065],["Double with bath · Suite",12437],["Double with bath · Apartment",13157],["Double · Traditional without AC",9216],["Double · Traditional with AC",10290],["Double · New traditional",10755],["Double · Suite",10910],["Double · Apartment",11629],["Double · bunked beds required · Traditional without AC",7931],["Double · bunked beds required · Traditional with AC",9008],["Double · bunked beds required · New traditional",9572],["Double · bunked beds required · Suite",9547],["Double · bunked beds required · Apartment",10177],["Triple or quad with bath · Traditional without AC",9714],["Triple or quad with bath · Traditional with AC",10790],["Triple or quad · Traditional without AC",8188],["Triple or quad · Traditional with AC",9264],["Triple or quad · Suite",9821],["Triple or quad · Apartment",10468]];
+const DINING=[["Base",3410,"Unlimited access · 150 Dining Dollars + 4 guest passes per semester."],["Base Plus",3590,"Unlimited access · 250 Dining Dollars + 6 guest passes per semester."],["Preferred",3674,"Unlimited access · 325 Dining Dollars + 8 guest passes per semester."],["Premium",3750,"Unlimited access · 400 Dining Dollars + 8 guest passes per semester."]];
+const MEALS=[["No meal plan",0,"No campus meal plan."],["25 meals",281.25,"25 meals per block."],["50 meals",562.50,"50 meals per block."],["100 meals",1075,"100 meals per block."],["150 meals",1537.50,"150 meals per block · about 10.2 meals/week during time here (one block per semester)."],["Combo · 70 meals + 250 Dining Dollars",990,"70 meals plus 250 Dining Dollars per block."],["Five-day unlimited",2651,"Unlimited weekday access, per semester."],["Base · seven-day unlimited",3410,"Seven-day unlimited access, per semester."],["Base Plus · seven-day unlimited",3590,"Seven-day unlimited access, per semester."],["Preferred · seven-day unlimited",3674,"Seven-day unlimited access, per semester."],["Premium · seven-day unlimited",3750,"Seven-day unlimited access, per semester."]];
+function parkingOptions(types){const o=[["No UMD permit",0]];types.forEach(([name,annual,term])=>{o.push([name+" · annual",annual]);o.push([name+" · fall + spring",term*2]);o.push([name+" · fall only",term]);o.push([name+" · spring only",term]);o.push([name+" · summer only",term]);});o.push(["Custom annual parking cost","custom"]);return o;}
+const PARK_ON=parkingOptions([["Resident",750,452],["Overnight storage",955,573],["Commuter",387,233]]);
+const PARK_OFF=parkingOptions([["Commuter",387,233],["Overnight storage",955,573]]);
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+function fill(sel,items,label){sel.innerHTML=items.map((it,i)=>'<option value="'+i+'">'+label(it)+'</option>').join("");}
+fill($("housing"),HOUSING,h=>h[0]+" — "+fmt(h[1]));
+fill($("dining"),DINING,d=>d[0]+" — "+fmt(d[1]));
+fill($("meal"),MEALS,m=>m[0]+" — "+fmt(m[1]));
+const parkLabel=p=>p[1]==="custom"?p[0]:p[0]+(p[1]?" ("+fmt(p[1])+")":"");
+fill($("parkingOn"),PARK_ON,parkLabel);
+fill($("permitOff"),PARK_OFF,parkLabel);
+$("housing").value=HOUSING.findIndex(h=>h[0]==="Double · Suite");
+$("dining").value=3;$("meal").value=4;$("parkingOn").value=1;
+document.querySelectorAll("[data-sync]").forEach(r=>{const n=$(r.dataset.sync);r.addEventListener("input",()=>{n.value=r.value;calc();});n.addEventListener("input",()=>{r.value=n.value;});});
+let perSemester=false;
+$("mYear").onclick=()=>{perSemester=false;calc();};
+$("mSem").onclick=()=>{perSemester=true;calc();};
+$("reset").onclick=()=>location.reload();
+function parkCost(sel,custom){const p=sel.id==="parkingOn"?PARK_ON[sel.value]:PARK_OFF[sel.value];return p[1]==="custom"?(+custom.value||0):p[1];}
+function calc(){
+ $("mYear").classList.toggle("on",!perSemester);$("mSem").classList.toggle("on",perSemester);
+ $("modeNote").textContent=perSemester?"Semester = half of annual budget.":"Two campus semesters vs. your full apartment lease.";
+ const housing=HOUSING[$("housing").value],dining=DINING[$("dining").value],meal=MEALS[$("meal").value];
+ $("housingHint").textContent=fmt(housing[1])+" for fall + spring · "+fmt(housing[1]/2)+" per semester.";
+ $("diningHint").textContent=dining[2];$("mealHint").textContent=meal[2];
+ $("parkingOnCustomWrap").hidden=PARK_ON[$("parkingOn").value][1]!=="custom";
+ $("permitOffCustomWrap").hidden=PARK_OFF[$("permitOff").value][1]!=="custom";
+ const lease=+$("lease").value||12;
+ const unlimited=meal[0].includes("unlimited");
+ const mealAnnual=meal[1]*((unlimited||$("purchases").value==="each")?2:1);
+ const on={"Housing / rent":housing[1],"Meal plan":dining[1]*2,"Groceries":0,"Utilities & insurance":0,"Parking":parkCost($("parkingOn"),$("parkingOnCustom")),"Other / one-time":(+$("otherOn").value||0)*2};
+ const off={"Housing / rent":(+$("rent").value||0)*lease,"Meal plan":mealAnnual,"Groceries":(+$("groceries").value||0)*2,"Utilities & insurance":((+$("utilities").value||0)+(+$("insurance").value||0))*lease,"Parking":(+$("aptParking").value||0)*lease+parkCost($("permitOff"),$("permitOffCustom")),"Other / one-time":+$("furniture").value||0};
+ const sum=o=>Object.values(o).reduce((a,b)=>a+b,0),onT=sum(on),offT=sum(off),k=perSemester?0.5:1;
+ $("onTotal").textContent=fmt(onT*k);$("offTotal").textContent=fmt(offT*k);
+ $("onSub").textContent=perSemester?"Per semester · fall or spring":"Fall + spring · summer not included";
+ $("offSub").textContent=perSemester?"Half of your annual apartment budget":lease+" monthly payments + food & dining";
+ const diff=Math.abs(offT-onT)*k;
+ $("winLabel").textContent=onT===offT?"IT'S A TIE":(onT<offT?"ON CAMPUS SAVES YOU":"OFF CAMPUS SAVES YOU");
+ $("winAmt").textContent=fmt(diff);
+ $("winSub").textContent=perSemester?"per semester":"over your annual budget";
+ $("barOnAmt").textContent=fmt(onT*k);$("barOffAmt").textContent=fmt(offT*k);
+ const mx=Math.max(onT,offT,1);$("barOn").style.width=(onT/mx*100)+"%";$("barOff").style.width=(offT/mx*100)+"%";
+ $("tableNote").textContent=perSemester?"Semester = half of annual budget":"Annual budget";
+ $("rows").innerHTML=Object.keys(on).map(c=>"<tr><td>"+c+"</td><td>"+fmt(on[c]*k)+"</td><td>"+fmt(off[c]*k)+"</td><td>"+((off[c]-on[c])*k>=0?"+":"−")+fmt(Math.abs(off[c]-on[c])*k)+"</td></tr>").join("")+"<tr class='tot'><td>Total</td><td>"+fmt(onT*k)+"</td><td>"+fmt(offT*k)+"</td><td>"+((offT-onT)*k>=0?"+":"−")+fmt(Math.abs(offT-onT)*k)+"</td></tr>";
+ $("annualNote").textContent="Annual totals: campus "+fmt(onT)+"; apartment "+fmt(offT)+". Apartment rent = "+fmt(+$("rent").value||0)+" × "+lease+"; groceries = "+fmt(+$("groceries").value||0)+" × 2 semesters; no break or summer groceries.";
+ try{localStorage.setItem("terp-living",JSON.stringify([...document.querySelectorAll("input,select")].map(e=>e.value)));}catch(e){}
+}
+document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",calc));
+calc();
+</script>
+</body>
+</html>
